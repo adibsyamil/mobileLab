@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Mobile Web App</title>
+
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <style>
+    body{
+        background: #f3f6fb !important;
+    }
+
+    .ui-page{
+        background: #f3f6fb !important;
+    }
+
+    .ui-header, .ui-footer{
+        background: #4a90e2 !important;
+        color: white !important;
+        border: none !important;
+    }
+
+    .ui-content{
+        padding: 20px !important;
+    }
+
+    .section-box{
+        background: white;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .ui-btn{
+        background: white !important;
+        color: #333 !important;
+        border-radius: 8px !important;
+        border: 1px solid #ddd !important;
+    }
+
+    .bi{
+        margin-right: 8px;
+    }
+</style>
+
+</head>
+
+<body>
+    <div data-role="page" id="home">
+
+    <div data-role="header">
+        <h1>Student App</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+
+        <div class="section-box">
+            <p>
+Welcome to the Smart Student Dashboard. This mobile web app helps students easily navigate through important sections such as academic info, student features, and student profile.
+</p>
+
+<p>
+Use the navigation buttons below to explore different pages. You can also contact support directly using call, email, or SMS features.
+</p>
+
+        </div>
+
+        <div class="section-box">
+            <h3>Navigation</h3>
+
+            <a href="#page2" data-role="button" data-transition="slide">
+                <i class="bi bi-file-earmark-text"></i> Academic Info
+            </a>
+
+            <a href="#page3" data-role="button" data-transition="flip">
+                <i class="bi bi-grid-fill"></i> Student Features
+            </a>
+
+            <a href="#page4" data-role="button" data-transition="pop">
+                <i class="bi bi-person-fill"></i> Student Profile
+            </a>
+
+            <a href="#dialogPage" data-role="button">
+                <i class="bi bi-info-circle-fill"></i> Information
+            </a>
+        </div>
+
+        <div class="section-box">
+            <h3>Contact</h3>
+
+            <a href="#" onclick="makeCall()" data-role="button">
+<i class="bi bi-telephone-fill"></i> Call 
+</a>
+
+<a href="#" onclick="sendEmail()" data-role="button">
+<i class="bi bi-envelope-fill"></i> Email 
+</a>
+
+<a href="#" onclick="sendSMS()" data-role="button">
+<i class="bi bi-chat-dots-fill"></i> SMS
+</a>
+        </div>
+
+    </div>
+
+    <div data-role="footer">
+        <h4>Created by Student 2026</h4>
+    </div>
+</div>
+
+<div data-role="page" id="page2">
+
+    <div data-role="header">
+        <h1>Academic Info</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+        <div class="section-box">
+
+           <p>
+This page provides academic-related information for students. You can use this section to check schedules, assignments, and course updates.
+</p>
+
+<p>
+Students are encouraged to stay updated with their academic progress and manage their time effectively using this app.
+</p>
+
+<div class="section-box">
+
+<h3>Academic Information</h3>
+
+<p>
+This section helps students manage their academic activities such as schedule, assignments, and results.
+</p>
+
+<ul>
+<li><b>Class Schedule:</b> Monday – Friday, 8:00 AM – 4:00 PM</li>
+<li><b>Current Course:</b> Diploma in Information Technology</li>
+<li><b>Subjects:</b> Web Design, Networking, Programming</li>
+<li><b>Assignment Status:</b> 2 Pending, 3 Submitted</li>
+</ul>
+
+</div>
+
+<div class="section-box">
+
+<h3>Quick Academic Actions</h3>
+
+<a href="#" onclick="viewSchedule()" data-role="button">
+<i class="bi bi-calendar-check-fill"></i> View Schedule
+</a>
+
+<a href="#" onclick="checkAssignments()" data-role="button">
+<i class="bi bi-file-earmark-check-fill"></i> Check Assignments
+</a>
+
+<a href="#" onclick="viewResults()" data-role="button">
+<i class="bi bi-bar-chart-fill"></i> View Results
+</a>
+
+</div>
+
+            <a href="#page3" data-role="button" data-transition="flip">
+                <i class="bi bi-arrow-right-circle-fill"></i> Next
+            </a>
+
+            <a href="#home" data-role="button" data-transition="slide" data-direction="reverse">
+                <i class="bi bi-arrow-left-circle-fill"></i> Back
+            </a>
+
+            <a href="#dialogPage" data-role="button" data-transition="turn">
+    <i class="bi bi-chat-square-text-fill"></i> Information
+
+        </div>
+    </div>
+
+</div>
+
+<div data-role="page" id="page3">
+
+    <div data-role="header">
+        <h1>Student Features</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+        <div class="section-box">
+
+            <p>
+This section highlights useful features available in the student app. It includes tools for communication, navigation, and quick access to important services.
+</p>
+
+<p>
+These features are designed to improve student productivity and enhance the overall learning experience.
+</p>
+
+<div class="section-box">
+
+<h3>Student Features</h3>
+
+<p>
+This page provides useful tools to improve student productivity and daily activities.
+</p>
+
+</div>
+
+<div class="section-box">
+
+<h3>Quick Tools</h3>
+
+<button onclick="showTime()" class="ui-btn">
+<i class="bi bi-clock-fill"></i> Show Current Time
+</button>
+
+<button onclick="showGreeting()" class="ui-btn">
+<i class="bi bi-emoji-smile-fill"></i> Greeting Message
+</button>
+
+<p id="featureOutput"></p>
+
+</div>
+
+<div class="section-box">
+
+<h3>Useful Links</h3>
+
+<button onclick="connectWifi()" class="ui-btn">
+<i class="bi bi-wifi"></i> Connect WiFi
+</button>
+
+<button onclick="openMaterials()" class="ui-btn">
+<i class="bi bi-book-fill"></i> Open Study Materials
+</button>
+
+</div>
+
+            <a href="#page4" data-role="button" data-transition="flow">
+                <i class="bi bi-arrow-right-square-fill"></i> Next
+            </a>
+
+            <a href="#home" data-role="button" data-transition="fade" data-direction="reverse">
+                <i class="bi bi-house-fill"></i> Home
+            </a>
+
+            <a href="#dialogPage" data-role="button" data-transition="turn">
+    <i class="bi bi-chat-square-text-fill"></i> Information
+
+        </div>
+    </div>
+
+</div>
+
+<div data-role="page" id="dialogPage" data-dialog="true">
+
+    <div data-role="header">
+        <h1>Information</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+        <div class="section-box">
+
+            <p>
+This mobile web app is developed as part of a web design project. It demonstrates the use of jQuery Mobile, navigation transitions, and mobile-friendly features.
+</p>
+
+<p>
+The app is designed to be simple, responsive, and user-friendly for students.
+</p>
+
+            <a href="#home" data-role="button">
+                <i class="bi bi-x-circle-fill"></i> Close
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+<div data-role="page" id="page4">
+
+    <div data-role="header">
+        <h1>Student Profile</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+        <div class="section-box">
+
+            <p>
+Welcome to your profile page. Here you can view your personal details, contact information, and account settings.
+</p>
+
+<p>
+Keeping your profile updated ensures better communication and access to all student services provided in this application.
+</p>
+
+<div class="section-box">
+
+<h3>Student Information Form</h3>
+
+<form id="studentForm">
+
+<label for="name">Full Name:</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label for="course">Course:</label>
+<input type="text" id="course" placeholder="e.g. Diploma IT">
+
+<label for="email">Email:</label>
+<input type="email" id="email" placeholder="Enter your email">
+
+<label for="phone">Phone Number:</label>
+<input type="tel" id="phone" placeholder="0123456789">
+
+<label for="gender">Gender:</label>
+<select id="gender">
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+</select>
+
+<label for="year">Year of Study:</label>
+<select id="year">
+    <option value="">Select Year</option>
+    <option value="Year 1">Year 1</option>
+    <option value="Year 2">Year 2</option>
+    <option value="Year 3">Year 3</option>
+</select>
+
+<br>
+
+<button type="button" onclick="submitForm()" class="ui-btn ui-btn-b">
+<i class="bi bi-send-fill"></i> Submit
+</button>
+
+<button type="reset" class="ui-btn">
+<i class="bi bi-arrow-counterclockwise"></i> Reset
+</button>
+
+</form>
+
+<p id="output"></p>
+
+</div>
+
+            <a href="#home" data-role="button" data-transition="slide" data-direction="reverse">
+                <i class="bi bi-house-door-fill"></i> Home
+            </a>
+
+            <a href="#page3" data-role="button" data-transition="slide" data-direction="reverse">
+                <i class="bi bi-arrow-left-circle-fill"></i> Back
+            </a>
+
+            <a href="#dialogPage" data-role="button" data-transition="turn">
+    <i class="bi bi-chat-square-text-fill"></i> Information
+
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+function submitForm(){
+
+    let name = document.getElementById("name").value;
+    let course = document.getElementById("course").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let gender = document.getElementById("gender").value;
+    let year = document.getElementById("year").value;
+
+    // Validation
+    if(name === "" || course === "" || email === "" || phone === "" || gender === "" || year === ""){
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    if(phone.length < 10){
+        alert("Phone number must be at least 10 digits!");
+        return;
+    }
+
+    // Output display
+    document.getElementById("output").innerHTML =
+        "<b>Form Submitted Successfully!</b><br><br>" +
+        "Name: " + name + "<br>" +
+        "Course: " + course + "<br>" +
+        "Email: " + email + "<br>" +
+        "Phone: " + phone + "<br>" +
+        "Gender: " + gender + "<br>" +
+        "Year: " + year;
+
+}
+
+function showTime(){
+    let now = new Date();
+    document.getElementById("featureOutput").innerHTML =
+        "Current Time: " + now.toLocaleTimeString();
+}
+
+function showGreeting(){
+    let hour = new Date().getHours();
+    let message = "";
+
+    if(hour < 12){
+        message = "Good Morning ☀️";
+    } else if(hour < 18){
+        message = "Good Afternoon 🌤️";
+    } else {
+        message = "Good Evening 🌙";
+    }
+
+    document.getElementById("featureOutput").innerHTML = message;
+}
+
+// ===== ACADEMIC FUNCTIONS =====
+function viewSchedule(){
+    alert("Your class schedule:\nMonday - Friday\n8:00 AM - 4:00 PM");
+}
+
+function checkAssignments(){
+    alert("Assignments:\n2 Pending\n3 Submitted");
+}
+
+function viewResults(){
+    alert("Your current GPA: 3.50\nStatus: Good Standing");
+}
+
+
+// ===== STUDENT FEATURE FUNCTIONS =====
+function showTime(){
+    let now = new Date();
+    document.getElementById("featureOutput").innerHTML =
+        "Current Time: " + now.toLocaleTimeString();
+}
+
+function showGreeting(){
+    let hour = new Date().getHours();
+    let message = "";
+
+    if(hour < 12){
+        message = "Good Morning ☀️";
+    } else if(hour < 18){
+        message = "Good Afternoon 🌤️";
+    } else {
+        message = "Good Evening 🌙";
+    }
+
+    document.getElementById("featureOutput").innerHTML = message;
+}
+
+function connectWifi(){
+    alert("Connecting to Campus WiFi...\nConnected Successfully!");
+}
+
+function openMaterials(){
+    alert("Opening Study Materials...\n(Example only)");
+}
+
+
+// ===== CONTACT FUNCTIONS =====
+function makeCall(){
+    window.location.href = "tel:0123456789";
+}
+
+function sendEmail(){
+    window.location.href = "mailto:student@email.com";
+}
+
+function sendSMS(){
+    window.location.href = "sms:0123456789";
+}
+
+</script>
+</body>
+
+</html>
